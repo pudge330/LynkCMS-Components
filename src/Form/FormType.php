@@ -17,7 +17,7 @@ namespace Lynk\Component\Form;
 use Lynk\Component\Container\StandardContainer;
 use Lynk\Component\Container\Container;
 use Lynk\Component\Form\Input\Type as InputType;
-use Lynk\Component\Form\Input\inputCollection;
+use Lynk\Component\Form\Input\InputCollection;
 use Lynk\Component\Form\Security\FormTokenizer;
 use Lynk\Component\Form\Validator\BasicDataValidator;
 
@@ -242,7 +242,7 @@ class FormType {
 		if ($processedSettings && is_array($processedSettings)) {
 			$this->fieldSettings = $processedSettings;
 		}
-		$this->inputCollection = new inputCollection($this->fieldSettings, [
+		$this->inputCollection = new InputCollection($this->fieldSettings, [
 			'token' => $this->usingToken,
 			'types' => $this->getRegisteredInputTypes(),
 			'name' => $this->getName(),
