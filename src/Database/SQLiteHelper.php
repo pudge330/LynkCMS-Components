@@ -61,7 +61,7 @@ class SQLiteHelper {
 		$this->connection->run($tmpTable);
 		$this->connection->run("INSERT INTO {$tmpTableName}({$columns}) SELECT {$columns} FROM {$tableName}");
 		$this->connection->run("DROP TABLE {$tableName}");
-		$this->connection->run("ALTER TABLE {$tmpTableName} RENAME TO {$tableName");
+		$this->connection->run("ALTER TABLE {$tmpTableName} RENAME TO {$tableName}");
 		$this->connection->run("COMMIT");
 		$this->connection->run("PRAGMA foreign_keys=on");
 		if ($primaryKey) {
