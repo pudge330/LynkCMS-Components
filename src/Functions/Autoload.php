@@ -17,6 +17,7 @@
  */
 (new \lynk\Functions());
 
+# /lynk/env shortcut function.
 if (!function_exists('env')) {
 	function env($key) {
 		return \lynk\env($key);
