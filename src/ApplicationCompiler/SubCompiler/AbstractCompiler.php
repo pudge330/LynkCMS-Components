@@ -100,6 +100,22 @@ class AbstractCompiler {
 	}
 
 	/**
+	 * Configuration environment variable reference.
+	 *
+	 * @param string $string String to check.
+	 *
+	 * @return string|null PHP expression for the environment variable, null otherwise.
+	 */
+	public function environmentRegex($string) {
+		$match = [];
+		if (is_string($string) && preg_match('/^@env\(\s*(?:\'([a-zA-Z_][a-zA-Z0-9_]*)\'|"([a-zA-Z_][a-zA-Z0-9_]*)"|([a-zA-Z_][a-zA-Z0-9_]*))\s*\)$/i', $string, $match)) {
+			$key = $match[1] ?: ($match[2] ?: $match[3]);
+			return 'env(' . var_export($key, true) . ')';
+		}
+		return null;
+	}
+
+	/**
 	 * Configuration parameter regex.
 	 * 
 	 * @param string $string String to check.

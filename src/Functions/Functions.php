@@ -23,6 +23,31 @@ use Exception;
 class Functions {}
 
 /**
+ * Read an environment variable from the process environment.
+ *
+ * @param string $key Environment variable name.
+ *
+ * @return string Environment variable value.
+ * @throws \RuntimeException When the environment variable is not set.
+ */
+function env($key) {
+	if (array_key_exists($key, $_ENV)) {
+		return $_ENV[$key];
+	}
+
+	if (array_key_exists($key, $_SERVER)) {
+		return $_SERVER[$key];
+	}
+
+	$value = getenv($key);
+	if ($value !== false) {
+		return $value;
+	}
+
+	throw new \RuntimeException(sprintf('Required environment variable "%s" is not set.', $key));
+}
+
+/**
  * ==================================================
  * Http and Request
  * ==================================================

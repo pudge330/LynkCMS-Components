@@ -16,3 +16,9 @@
  * Instantiate class to load functions file.
  */
 (new \lynk\Functions());
+
+if (!function_exists('env')) {
+	function env($key) {
+		return \lynk\env($key);
+	}
+}
